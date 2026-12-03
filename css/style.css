@@ -259,6 +259,22 @@ button.action-btn:hover {
     padding: 6px;
 }
 
+.split-controls select {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: #fff;
+    padding: 6px 8px;
+    font-size: 0.82rem;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.split-controls select:focus {
+    border-color: var(--accent);
+}
+
 .nav-bar {
     display: flex;
     align-items: center;

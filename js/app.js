@@ -1,4 +1,4 @@
-import { clearElement, copyText, copyRichText, getValue, setValue } from "./utils.js";
+import { clearElement, copyText, copyRichText, getValue, setValue, showToast } from "./utils.js";
 import { cleanHtml } from "./html-cleaner.js";
 import {
     splitText,
@@ -130,17 +130,21 @@ async function pasteIntoHtmlEditor() {
     }
 }
 
+// GANTI: Membaca mode dari #splitMode dan meneruskannya ke splitText()
 function processSplit() {
     const text = getValue("splitInput");
 
-    if (!text) {
-        alert("Tempelkan teks novel terlebih dahulu!");
+    if (!text.trim()) {
+        showToast("Tempelkan teks novel terlebih dahulu!", "warning");
         return;
     }
 
-    const limit = parseInt(getValue("splitLimit"), 10) || 3000;
+    const mode = getValue("splitMode");
+    const defaultVal = mode === "parts" ? 3 : 3000;
+    const limit = Math.max(1, parseInt(getValue("splitLimit"), 10) || defaultVal);
 
-    splitterState.chunks = splitText(text, limit);
+    setValue("splitLimit", limit);
+    splitterState.chunks = splitText(text, limit, mode);
     splitterState.currentIndex = 0;
     updateChunkView();
 }
@@ -315,3 +319,12 @@ initGenreDropdown();
 
 // Jalankan paste handler HTML Cleaner
 initHtmlPaste();
+
+// BARU: Otomatis ubah angka default saat mode diganti (3 bagian vs 3000 karakter)
+const splitModeEl = document.getElementById("splitMode");
+if (splitModeEl) {
+    splitModeEl.addEventListener("change", event => {
+        const mode = event.target.value;
+        setValue("splitLimit", mode === "parts" ? 3 : 3000);
+    });
+}

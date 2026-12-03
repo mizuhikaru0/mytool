@@ -59,8 +59,11 @@
                 </div>
                 <textarea id="splitInput" class="fill" placeholder="Tempelkan bab teks novel panjang di sini..."></textarea>
                 <div class="split-controls">
-                    <span>Batas Karakter:</span>
-                    <input type="number" id="splitLimit" value="3000">
+                    <select id="splitMode" aria-label="Mode Pembagian Teks">
+                        <option value="chars" selected>Batas Karakter</option>
+                        <option value="parts">Jumlah Bagian</option>
+                    </select>
+                    <input type="number" id="splitLimit" value="3000" min="1">
                     <button class="action-btn btn-blue grow" data-action="process-split">✂️ Bagi Teks Sekarang</button>
                 </div>
             </div>
